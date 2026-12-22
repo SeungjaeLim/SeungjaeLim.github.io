@@ -1,57 +1,103 @@
-document.addEventListener('DOMContentLoaded', function(){
-    const tocbox = document.querySelector('.toc-box');
-    var headers = document.querySelectorAll('.subject-name');
-
-    headers.forEach((h) => {
-        let tocItem = document.createElement("li");
-        tocItem.id = "toc-id-" + h.textContent;
-
-        let itemLink = document.createElement("a");
-        itemLink.classList.add("content-link");
-        itemLink.textContent = h.textContent;
-
-        tocItem.append(itemLink);
-
-        tocItem.addEventListener('click', function(){
-            h.scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-
-        tocbox.append(tocItem);
+(function () {
+  // Theme toggle
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
     });
+  }
 
-    var contents = document.querySelectorAll('.subject, .item');
+  // Copy email button
+  document.querySelectorAll('.copy-email-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const value = btn.getAttribute('data-copy');
+      if (!value || !navigator.clipboard) return;
+      navigator.clipboard.writeText(value).then(function () {
+        const original = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () {
+          btn.textContent = original;
+        }, 1600);
+      });
+    });
+  });
 
-    setInterval(function(){
-        var scrollPos = document.documentElement.scrollTop;
-        var wh = window.innerHeight;
+  // Publication category filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const pubEntries = document.querySelectorAll('.pub-entry');
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const filter = btn.getAttribute('data-filter');
+      filterBtns.forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      pubEntries.forEach(function (entry) {
+        const cat = entry.getAttribute('data-category');
+        entry.hidden = filter !== 'all' && cat !== filter;
+      });
+    });
+  });
 
-        Array.from(tocbox.querySelectorAll('li')).forEach(function(tocItem){
-            tocItem.classList.remove('active');
+  // Abstract & BibTeX drawers
+  document.querySelectorAll('.drawer-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const targetId = btn.getAttribute('data-target');
+      const drawer = targetId ? document.getElementById(targetId) : null;
+      if (!drawer) return;
+      const willOpen = drawer.hidden;
+
+      // Close sibling drawer inside the same publication entry
+      const parent = btn.closest('.pub-body');
+      if (parent) {
+        parent.querySelectorAll('.drawer').forEach(function (d) {
+          if (d !== drawer) d.hidden = true;
         });
-
-        var currHead;
-
-        Array.from(headers).forEach(function(h){
-            let headPos = h.getBoundingClientRect().top + window.scrollY - wh/2;
-
-            if (scrollPos > headPos) currHead = h;
+        parent.querySelectorAll('.drawer-toggle').forEach(function (b) {
+          if (b !== btn) b.setAttribute('aria-expanded', 'false');
         });
+      }
 
-        Array.from(contents).forEach(function(c){
-            let contentPos = c.getBoundingClientRect().top + window.scrollY - wh;
+      drawer.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
 
-            if (c.classList.contains("appear")) return;
+  // Copy BibTeX
+  document.querySelectorAll('.copy-bib-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const id = btn.getAttribute('data-bib-id');
+      const el = id ? document.getElementById(id) : null;
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () {
+          btn.textContent = original;
+        }, 1600);
+      });
+    });
+  });
 
-            if (scrollPos < contentPos) return;
-
-            c.classList.add('appear');
-        });
-
-        if (currHead != undefined){
-            let tocLink = document.getElementById("toc-id-" + currHead.textContent);
-            tocLink.classList.add('active');
-        }
-    }, 200);
-});
+  // Show/hide extra awards
+  const toggleAwards = document.getElementById('toggle-awards');
+  const extraAwards = document.querySelectorAll('.award-extra');
+  if (toggleAwards && extraAwards.length > 0) {
+    toggleAwards.addEventListener('click', function () {
+      const expanded = toggleAwards.getAttribute('aria-expanded') === 'true';
+      extraAwards.forEach(function (row) {
+        row.hidden = expanded;
+      });
+      toggleAwards.setAttribute('aria-expanded', String(!expanded));
+      toggleAwards.textContent = expanded ? 'Show all 12 awards' : 'Show fewer awards';
+    });
+  }
+})();

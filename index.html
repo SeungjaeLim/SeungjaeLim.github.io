@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seungjae Lim · KAIST CASYS Lab</title>
+  <meta name="description" content="Seungjae Lim is a Ph.D. student in the CASYS Lab at KAIST working on efficient and scalable machine learning systems and LLM serving.">
+  <meta name="keywords" content="Seungjae Lim, KAIST, CASYS Lab, Machine Learning Systems, LLM Serving, Multi-Agent Systems, Speculative Decoding, Youngjin Kwon">
+  <meta name="author" content="Seungjae Lim">
+  <meta property="og:title" content="Seungjae Lim · KAIST CASYS Lab">
+  <meta property="og:description" content="Ph.D. student in the CASYS Lab at KAIST working on efficient and scalable machine learning systems for emerging AI workloads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seungjaelim.github.io/">
+  <link rel="icon" type="image/webp" href="assets/img/icon.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">Seungjae Lim</a>
+      <div class="nav-links">
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#awards">Awards</a>
+        <a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv">CV ↗</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle color theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page" id="top">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="portrait-wrap">
+          <img src="assets/img/profile.webp" alt="Portrait of Seungjae Lim" class="portrait" width="164" height="164">
+        </div>
+        <div class="hero-identity">
+          <h1>Seungjae Lim</h1>
+          <p class="subtitle">Ph.D. Student · School of Computing, KAIST</p>
+          <p class="affiliation">
+            <a href="https://casyslab.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">CASYS Lab</a>
+            <span class="sep">/</span>
+            Advised by <a href="https://sites.google.com/view/yjkwon/home" target="_blank" rel="noopener noreferrer">Prof. Youngjin Kwon</a>
+          </p>
+          <div class="email-row">
+            <a href="mailto:sjlim@casys.kaist.ac.kr" class="email-link">sjlim@casys.kaist.ac.kr</a>
+            <button type="button" class="copy-email-btn" data-copy="sjlim@casys.kaist.ac.kr" aria-label="Copy email address">Copy</button>
+          </div>
+          <div class="social-row">
+            <a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              CV
+            </a>
+            <a href="https://scholar.google.com/citations?user=JK6nHD4AAAAJ" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              Google Scholar
+            </a>
+            <a href="https://github.com/SeungjaeLim" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/seungjaelim/" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio-block">
+        <p>
+          I am a Ph.D. student in the <a href="https://casyslab.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Computer Architecture and Systems (CASYS) Lab</a> at KAIST, working at the intersection of machine learning systems research and engineering. My research interests lie in efficient and scalable machine learning systems for emerging AI workloads.
+        </p>
+        <p>
+          I aim to build the systems foundation for next-generation AI applications by bridging model behavior, workload characteristics, and system design&mdash;spanning LLM serving, multi-agent disaggregation, speculative decoding, and test-time scaling.
+        </p>
+        <div class="interests" aria-label="Research interests">
+          <span class="interest-chip">ML Systems</span>
+          <span class="interest-chip">LLM Serving</span>
+          <span class="interest-chip">Multi-Agent Systems</span>
+          <span class="interest-chip">Speculative Decoding</span>
+          <span class="interest-chip">Test-Time Scaling</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="news-heading">
+        <div class="section-head">
+          <h2 id="news-heading">News</h2>
+        </div>
+        <ul class="news-list">
+          <li>
+            <span class="mono-date">2026.12</span>
+            <span class="news-text"><strong>AgSpec</strong> has been accepted to <strong>ICLR 2027</strong>!</span>
+          </li>
+          <li>
+            <span class="mono-date">2026.12</span>
+            <span class="news-text">Released <a href="https://arxiv.org/abs/2612.28028" target="_blank" rel="noopener noreferrer"><strong>Weir</strong></a>, an elastic serving layer for test-time search under quality-aware SLOs, on arXiv.</span>
+          </li>
+          <li>
+            <span class="mono-date">2026.08</span>
+            <span class="news-text">Defended my M.S. thesis and began my Ph.D. in the School of Computing at KAIST.</span>
+          </li>
+          <li>
+            <span class="mono-date">2026.05</span>
+            <span class="news-text"><strong>BEAM</strong> appeared at <strong>MLSys 2026</strong> with all artifact badges reproduced.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="publications" aria-labelledby="pub-heading">
+        <div class="section-head section-head-wrap">
+          <div>
+            <h2 id="pub-heading">Publications &amp; Preprints</h2>
+            <p class="section-note">* Equal contribution</p>
+          </div>
+          <div class="filter-group" role="tablist" aria-label="Filter publications by area">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="count">6</span></button>
+            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">LLM Systems <span class="count">4</span></button>
+            <button type="button" class="filter-btn" data-filter="nlp" role="tab" aria-selected="false">Clinical NLP <span class="count">2</span></button>
+          </div>
+        </div>
+
+        <div class="pub-list">
+          <!-- 1. AgSpec -->
+          <article class="pub-entry" data-category="systems">
+            <div class="pub-venue-col">
+              <span class="venue-badge venue-conf">ICLR '27</span>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/pdf/2610.01108" target="_blank" rel="noopener noreferrer">AgSpec: Pushing the Limits of Retrieval-Based Speculative Decoding in Coding Agent Pipelines</a>
+              </h3>
+              <p class="pub-authors">Sumin Lee*, Sukmin Cho*, <span class="me">Seungjae Lim</span>, Youngjin Kwon</p>
+              <p class="pub-venue-full">International Conference on Learning Representations (ICLR), 2027</p>
+              <div class="pub-actions">
+                <a href="https://arxiv.org/pdf/2610.01108" target="_blank" rel="noopener noreferrer" class="pub-btn">PDF</a>
+                <a href="https://arxiv.org/abs/2610.01108" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv</a>
+                <button type="button" class="pub-btn drawer-toggle" data-target="abs-agspec" aria-expanded="false">Abstract</button>
+                <button type="button" class="pub-btn drawer-toggle" data-target="bib-agspec" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="drawer" id="abs-agspec" hidden>
+                <p>Retrieval-based speculative decoding (SD) drafts tokens by copying continuations from existing text, which suits coding agents that repeatedly reproduce code, logs, and earlier attempts. We present AgSpec, a framework that supplies the corpus and draft-length policies that existing retrieval engines lack in coding-agent pipelines. AgSpec retrieves from session, workspace, and global corpora, retaining the ongoing session trajectory and indexing opened files in the agent's emission format, while bounding each agent's draft length with an offline-profiled cap and adapting online from verification feedback. On two repository-level multi-agent coding benchmarks, AgSpec raises generation throughput over autoregressive decoding up to 4.37&times; at batch size 1 and 4.76&times; at batch size 16.</p>
+              </div>
+              <div class="drawer drawer-bib" id="bib-agspec" hidden>
+                <div class="bib-head">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib-btn" data-bib-id="bib-agspec-code">Copy</button>
+                </div>
+                <pre><code id="bib-agspec-code">@inproceedings{lee2027agspec,
+  title     = {AgSpec: Pushing the Limits of Retrieval-Based Speculative Decoding in Coding Agent Pipelines},
+  author    = {Lee, Sumin and Cho, Sukmin and Lim, Seungjae and Kwon, Youngjin},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2610.01108}
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Weir -->
+          <article class="pub-entry" data-category="systems">
+            <div class="pub-venue-col">
+              <span class="venue-badge venue-preprint">arXiv '26</span>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/pdf/2612.28028" target="_blank" rel="noopener noreferrer">Weir: Elastic Serving of Test-Time Search under Quality-Aware SLOs</a>
+              </h3>
+              <p class="pub-authors">Sukmin Cho, <span class="me">Seungjae Lim</span>, Sangjin Choi, Hyunsu Ye, Wooseok Gwak, Sumin Lee, Youngjin Kwon</p>
+              <p class="pub-venue-full">arXiv preprint arXiv:2612.28028, 2026</p>
+              <div class="pub-actions">
+                <a href="https://arxiv.org/pdf/2612.28028" target="_blank" rel="noopener noreferrer" class="pub-btn">PDF</a>
+                <a href="https://arxiv.org/abs/2612.28028" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv</a>
+                <button type="button" class="pub-btn drawer-toggle" data-target="abs-weir" aria-expanded="false">Abstract</button>
+                <button type="button" class="pub-btn drawer-toggle" data-target="bib-weir" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="drawer" id="abs-weir" hidden>
+                <p>Under a quality-aware SLO requiring correct answers by a deadline, no fixed test-time search budget fits every load: larger budgets improve accuracy at light load but miss deadlines at high load. We present Weir, a practical serving layer that adapts every search's budget as load changes without modifying the search program or serving engine. As load rises, Weir cuts each search by its program's own ranking of its units and evaluates cuts by fidelity&mdash;the overlap between served answer distributions and those of the program running alone. Across four search programs and six policy&ndash;judge pairs, Weir attains up to twice the SLO attainment of existing systems under load.</p>
+              </div>
+              <div class="drawer drawer-bib" id="bib-weir" hidden>
+                <div class="bib-head">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib-btn" data-bib-id="bib-weir-code">Copy</button>
+                </div>
+                <pre><code id="bib-weir-code">@article{cho2026weir,
+  title   = {Weir: Elastic Serving of Test-Time Search under Quality-Aware SLOs},
+  author  = {Cho, Sukmin and Lim, Seungjae and Choi, Sangjin and Ye, Hyunsu and Gwak, Wooseok and Lee, Sumin and Kwon, Youngjin},
+  journal = {arXiv preprint arXiv:2612.28028},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.28028}
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. BEAM -->
+          <article class="pub-entry" data-category="systems">
+            <div class="pub-venue-col">
+              <span class="venue-badge venue-conf">MLSys '26</span>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://proceedings.mlsys.org/paper_files/paper/2026/file/eb3c42ddfa16d8421fdba13528107cc1-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">BEAM: Joint Resource&ndash;Power Optimization for Energy-Efficient LLM Inference under SLO Constraints</a>
+              </h3>
+              <p class="pub-authors">Hyunjae Lee, Sangjin Choi, <span class="me">Seungjae Lim</span>, Youngjin Kwon</p>
+              <p class="pub-venue-full">Ninth Annual Conference on Machine Learning and Systems (MLSys), 2026</p>
+              <div class="pub-actions">
+                <a href="https://proceedings.mlsys.org/paper_files/paper/2026/file/eb3c42ddfa16d8421fdba13528107cc1-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer" class="pub-btn">PDF</a>
+                <a href="https://proceedings.mlsys.org/paper_files/paper/2026/hash/eb3c42ddfa16d8421fdba13528107cc1-Abstract-Conference.html" target="_blank" rel="noopener noreferrer" class="pub-btn">Proceedings</a>
+                <a href="https://github.com/jlee335/BEAM-artifact" target="_blank" rel="noopener noreferrer" class="pub-btn">Code</a>
+                <button type="button" class="pub-btn drawer-toggle" data-target="abs-beam" aria-expanded="false">Abstract</button>
+                <button type="button" class="pub-btn drawer-toggle" data-target="bib-beam" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="drawer" id="abs-beam" hidden>
+                <p>LLM serving must satisfy strict per-request latency targets such as Time-to-First-Token (TTFT) and Time-Between-Tokens (TBT) while managing rising datacenter power demands. We present BEAM, a fine-grained controller that dynamically co-optimizes resource and power efficiency under per-request SLOs by continuously allocating available latency slack across GPU frequency, chunk size, and microbatch count in real time. Implemented atop vLLM, BEAM reduces end-to-end GPU energy consumption by up to 51% compared to vLLM.</p>
+              </div>
+              <div class="drawer drawer-bib" id="bib-beam" hidden>
+                <div class="bib-head">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib-btn" data-bib-id="bib-beam-code">Copy</button>
+                </div>
+                <pre><code id="bib-beam-code">@inproceedings{lee2026beam,
+  title     = {BEAM: Joint Resource--Power Optimization for Energy-Efficient LLM Inference under SLO Constraints},
+  author    = {Lee, Hyunjae and Choi, Sangjin and Lim, Seungjae and Kwon, Youngjin},
+  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},
+  year      = {2026}
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. COSPEC (below BEAM) -->
+          <article class="pub-entry" data-category="systems">
+            <div class="pub-venue-col">
+              <span class="venue-badge venue-review">Under Review</span>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">COSPEC: Efficient LLM Serving with Colocated Speculative Decoding</h3>
+              <p class="pub-authors">Sangjin Choi, Hyunjae Lee, <span class="me">Seungjae Lim</span>, Sukmin Cho, Youngjin Kwon</p>
+              <p class="pub-venue-full">Manuscript under review</p>
+            </div>
+          </article>
+
+          <!-- 5. CIKM 2025 -->
+          <article class="pub-entry" data-category="nlp">
+            <div class="pub-venue-col">
+              <span class="venue-badge venue-conf">CIKM '25</span>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://dl.acm.org/doi/pdf/10.1145/3746252.3760821" target="_blank" rel="noopener noreferrer">RAG-based Unanswerable Question Detection in Clinical Text-to-SQL</a>
+              </h3>
+              <p class="pub-authors">Donghee Han, <span class="me">Seungjae Lim</span>, Mun Yong Yi</p>
+              <p class="pub-venue-full">The 34th ACM International Conference on Information and Knowledge Management (CIKM), 2025</p>
+              <div class="pub-actions">
+                <a href="https://dl.acm.org/doi/pdf/10.1145/3746252.3760821" target="_blank" rel="noopener noreferrer" class="pub-btn">PDF</a>
+                <a href="https://dl.acm.org/doi/10.1145/3746252.3760821" target="_blank" rel="noopener noreferrer" class="pub-btn">DOI</a>
+                <button type="button" class="pub-btn drawer-toggle" data-target="bib-cikm" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="drawer drawer-bib" id="bib-cikm" hidden>
+                <div class="bib-head">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib-btn" data-bib-id="bib-cikm-code">Copy</button>
+                </div>
+                <pre><code id="bib-cikm-code">@inproceedings{han2025rag,
+  title     = {RAG-based Unanswerable Question Detection in Clinical Text-to-SQL},
+  author    = {Han, Donghee and Lim, Seungjae and Yi, Mun Yong},
+  booktitle = {Proceedings of the 34th ACM International Conference on Information and Knowledge Management (CIKM)},
+  year      = {2025},
+  doi       = {10.1145/3746252.3760821}
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. COLING 2025 -->
+          <article class="pub-entry" data-category="nlp">
+            <div class="pub-venue-col">
+              <span class="venue-badge venue-conf">COLING '25</span>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://aclanthology.org/2025.coling-main.706.pdf" target="_blank" rel="noopener noreferrer">Leveraging LLM-Generated Schema Descriptions for Unanswerable Question Detection in Clinical Data</a>
+              </h3>
+              <p class="pub-authors">Donghee Han*, <span class="me">Seungjae Lim</span>*, Daeyoung Roh, Sangryul Kim, Sehyun Kim, Mun Yong Yi</p>
+              <p class="pub-venue-full">The 31st International Conference on Computational Linguistics (COLING), 2025</p>
+              <div class="pub-actions">
+                <a href="https://aclanthology.org/2025.coling-main.706.pdf" target="_blank" rel="noopener noreferrer" class="pub-btn">PDF</a>
+                <a href="https://aclanthology.org/2025.coling-main.706/" target="_blank" rel="noopener noreferrer" class="pub-btn">Anthology</a>
+                <button type="button" class="pub-btn drawer-toggle" data-target="bib-coling" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="drawer drawer-bib" id="bib-coling" hidden>
+                <div class="bib-head">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib-btn" data-bib-id="bib-coling-code">Copy</button>
+                </div>
+                <pre><code id="bib-coling-code">@inproceedings{han2025leveraging,
+  title     = {Leveraging LLM-Generated Schema Descriptions for Unanswerable Question Detection in Clinical Data},
+  author    = {Han, Donghee and Lim, Seungjae and Roh, Daeyoung and Kim, Sangryul and Kim, Sehyun and Yi, Mun Yong},
+  booktitle = {Proceedings of the 31st International Conference on Computational Linguistics (COLING)},
+  year      = {2025},
+  url       = {https://aclanthology.org/2025.coling-main.706/}
+}</code></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="edu-heading">
+        <div class="section-head">
+          <h2 id="edu-heading">Education</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-row">
+            <div class="mono-date">Aug 2026 &ndash; Present</div>
+            <div class="timeline-content">
+              <h3>Ph.D. Student in Computer Science</h3>
+              <p class="timeline-org">KAIST (Korea Advanced Institute of Science and Technology), School of Computing</p>
+              <p class="timeline-detail">Research topic: Efficient and Scalable LLM Serving Systems · Advisor: <a href="https://sites.google.com/view/yjkwon/home" target="_blank" rel="noopener noreferrer">Prof. Youngjin Kwon</a></p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Sep 2024 &ndash; Aug 2026</div>
+            <div class="timeline-content">
+              <h3>M.S. in Computer Science</h3>
+              <p class="timeline-org">KAIST, School of Computing · GPA 4.1 / 4.3</p>
+              <p class="timeline-detail">Thesis: <em>Multi-Agent Disaggregation for Serving Mixture-of-Experts LLMs</em><br>Advisor: <a href="https://sites.google.com/view/yjkwon/home" target="_blank" rel="noopener noreferrer">Prof. Youngjin Kwon</a></p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Mar 2019 &ndash; Aug 2024</div>
+            <div class="timeline-content">
+              <h3>B.S. in Computer Science</h3>
+              <p class="timeline-org">KAIST, School of Computing · Minor in Electrical Engineering</p>
+              <p class="timeline-detail">GPA 3.91 / 4.3 (major), 3.68 / 4.3 (cumulative) · Top 10 Leadership &amp; Volunteer Honoree</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="exp-heading">
+        <div class="section-head">
+          <h2 id="exp-heading">Experience &amp; Teaching</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-row">
+            <div class="mono-date">Fall 2026</div>
+            <div class="timeline-content">
+              <h3>Teaching Assistant</h3>
+              <p class="timeline-org">CS30300 Operating Systems and Lab, KAIST</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Jan 2023 &ndash; Present</div>
+            <div class="timeline-content">
+              <h3>Member</h3>
+              <p class="timeline-org"><a href="https://www.naekyehs.org/" target="_blank" rel="noopener noreferrer">NAEK YEHS</a></p>
+              <p class="timeline-detail">Young Engineers Honor Society, National Academy of Engineering of Korea.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Jun 2023 &ndash; Aug 2024</div>
+            <div class="timeline-content">
+              <h3>Research Intern</h3>
+              <p class="timeline-org"><a href="https://casyslab.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">CASYS Lab, KAIST</a></p>
+              <p class="timeline-detail">Research on efficient LLM inference and serving systems.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Aug 2022 &ndash; Feb 2023</div>
+            <div class="timeline-content">
+              <h3>ML Engineering Intern</h3>
+              <p class="timeline-org"><a href="https://www.navercorp.com/" target="_blank" rel="noopener noreferrer">NAVER CLOVA</a></p>
+              <p class="timeline-detail">Improved a delivery simulator with GNNs and embedding techniques; contributed to AutoForecast (automated time-series forecasting).</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Winter 2021</div>
+            <div class="timeline-content">
+              <h3>Mad Camp</h3>
+              <p class="timeline-org">KAIST &times; Krafton</p>
+              <p class="timeline-detail">Completed 4 full-stack web and mobile projects using Android Studio, React, Express, and MySQL.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Fall 2021</div>
+            <div class="timeline-content">
+              <h3>Teaching Assistant</h3>
+              <p class="timeline-org">CS206 Data Structure, KAIST</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="awards" aria-labelledby="awards-heading">
+        <div class="section-head">
+          <h2 id="awards-heading">Honors &amp; Awards</h2>
+        </div>
+        <div class="awards-list" id="awards-list">
+          <div class="award-row">
+            <span class="mono-date">2026</span>
+            <div class="award-content">
+              <strong>Ewha &times; KAIST C-TECH Sprint 2026</strong>, Top Excellence Award (1st Place)
+              <p class="award-desc">Built an XAI-based solar forecasting system for renewable energy incentives <em>(Ewha Startup Support Foundation &amp; KAIST GSGG)</em>.</p>
+            </div>
+          </div>
+          <div class="award-row">
+            <span class="mono-date">2019&ndash;24</span>
+            <div class="award-content">
+              <strong>KAIST Leadership &amp; Volunteer Excellence Award</strong>
+              <p class="award-desc">Top 10 among all 2024&ndash;2025 graduates for exceptional leadership and volunteer work, 175 hours <em>(KAIST President's Award)</em>.</p>
+            </div>
+          </div>
+          <div class="award-row">
+            <span class="mono-date">2024</span>
+            <div class="award-content">
+              <strong>Elice AI Hellothon</strong>, Excellence Award (2nd Place)
+              <p class="award-desc">Caregiver cognitive-activity lesson guide &amp; elderly interactive AI drawing diary <em>(Elice Award)</em> &middot; <a href="https://github.com/SeungjaeLim/SaemSam" target="_blank" rel="noopener noreferrer">SAEM&middot;SAM</a></p>
+            </div>
+          </div>
+          <div class="award-row">
+            <span class="mono-date">2024</span>
+            <div class="award-content">
+              <strong>SPARCS Science Hackathon</strong>, Grand Prize (1st Place)
+              <p class="award-desc">Web-based XR labs for diverse experimental environments <em>(Daejeon Mayor's Award)</em> &middot; <a href="https://github.com/SeungjaeLim/ALLeX" target="_blank" rel="noopener noreferrer">ALLeX</a></p>
+            </div>
+          </div>
+          <div class="award-row">
+            <span class="mono-date">2024</span>
+            <div class="award-content">
+              <strong>Social Problem-Solving Volunteer Showcase</strong>, Grand Prize (1st Place)
+              <p class="award-desc">Generative reward system for social volunteering <em>(Gyeonggi-do Governor's Award)</em> &middot; <a href="https://github.com/SeungjaeLim/GreenThread" target="_blank" rel="noopener noreferrer">GreenThread</a></p>
+            </div>
+          </div>
+          <div class="award-row">
+            <span class="mono-date">2024</span>
+            <div class="award-content">
+              <strong>ICISTS Hackafair</strong>, Gold Prize (1st Place)
+              <p class="award-desc">RAG-based profanity-filtering B2B platform with customizable policies <em>(KAIST President's Award)</em> &middot; <a href="https://github.com/SeungjaeLim/GenEraser" target="_blank" rel="noopener noreferrer">GenEraser</a></p>
+            </div>
+          </div>
+
+          <div class="award-row award-extra" hidden>
+            <span class="mono-date">2024</span>
+            <div class="award-content">
+              <strong>Social Problem-Solving Idea Hackathon</strong>, Best Prize (1st Place)
+              <p class="award-desc">Generative volunteer reward system for creating customizable characters &middot; <a href="https://github.com/SeungjaeLim/GreenThread" target="_blank" rel="noopener noreferrer">GreenThread</a></p>
+            </div>
+          </div>
+          <div class="award-row award-extra" hidden>
+            <span class="mono-date">2023</span>
+            <div class="award-content">
+              <strong>K-Data Science Hackathon</strong>, Best Prize (3rd Place)
+              <p class="award-desc">Fine-tuned &amp; served distortion-free K-LLM with RAG on Korean history <em>(NRF of Korea Chairman's Award)</em> &middot; <a href="https://github.com/SeungjaeLim/K-HyunmooGPT" target="_blank" rel="noopener noreferrer">K-Hyunmoo GPT</a></p>
+            </div>
+          </div>
+          <div class="award-row award-extra" hidden>
+            <span class="mono-date">2023</span>
+            <div class="award-content">
+              <strong>Elice AI Edu Hackathon</strong>, Top 10
+              <p class="award-desc">Literacy-promotion app using generative AI with Chain-of-Thought &middot; <a href="https://github.com/SeungjaeLim/AIOneul-LLMEngine" target="_blank" rel="noopener noreferrer">AI Oneul</a></p>
+            </div>
+          </div>
+          <div class="award-row award-extra" hidden>
+            <span class="mono-date">2023</span>
+            <div class="award-content">
+              <strong>KAIST-POSTECH-UNIST Data Science Contest</strong>, Silver Prize (2nd Place)
+              <p class="award-desc">Business-owner prediction &amp; pop-up/survey ad planning with Hana 1Q usage data <em>(ECMiner Award)</em>.</p>
+            </div>
+          </div>
+          <div class="award-row award-extra" hidden>
+            <span class="mono-date">2023</span>
+            <div class="award-content">
+              <strong>Social Problem-Solving Volunteer Hackathon</strong>, Best Prize (1st Place)
+              <p class="award-desc">Real-estate listing &amp; brokerage recommendation app for single female-headed households.</p>
+            </div>
+          </div>
+          <div class="award-row award-extra" hidden>
+            <span class="mono-date">2021</span>
+            <div class="award-content">
+              <strong>Korea Donation for Education Idea Contest</strong>, Grand Prize (1st Place)
+              <p class="award-desc">Dynamic coding-based fairy-tale platform for English education <em>(Minister of Science and ICT Award)</em>.</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="expand-btn" id="toggle-awards" aria-expanded="false">Show all 12 awards</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Seungjae Lim · CASYS Lab, KAIST</p>
+      <p class="footer-meta">Last updated <time datetime="2026-12">December 2026</time></p>
+    </footer>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
