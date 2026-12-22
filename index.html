@@ -148,16 +148,16 @@
           <div class="timeline-row">
             <div class="mono-date">Jun 2023 &ndash; Aug 2024</div>
             <div class="timeline-content">
-              <h3>Research Intern</h3>
-              <p class="timeline-org"><a href="https://casyslab.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">CASYS Lab, KAIST</a></p>
+              <h3><a href="https://casyslab.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">CASYS Lab, KAIST</a></h3>
+              <p class="timeline-org">Research Intern</p>
               <p class="timeline-detail">Research on efficient LLM inference and serving systems.</p>
             </div>
           </div>
           <div class="timeline-row">
             <div class="mono-date">Aug 2022 &ndash; Feb 2023</div>
             <div class="timeline-content">
-              <h3>ML Engineering Intern</h3>
-              <p class="timeline-org"><a href="https://www.navercorp.com/" target="_blank" rel="noopener noreferrer">NAVER CLOVA</a></p>
+              <h3><a href="https://www.navercorp.com/" target="_blank" rel="noopener noreferrer">NAVER CLOVA</a></h3>
+              <p class="timeline-org">ML Engineering Intern</p>
               <p class="timeline-detail">Improved a delivery simulator with GNNs and embedding techniques; contributed to AutoForecast (automated time-series forecasting).</p>
             </div>
           </div>
@@ -499,8 +499,29 @@
 
     <footer class="footer">
       <p>&copy; 2026 Seungjae Lim · CASYS Lab, KAIST</p>
-      <p class="footer-meta">Last updated <time datetime="2026-12">December 2026</time></p>
+      <div class="footer-right">
+        <p class="footer-meta">Last updated <time datetime="2026-12">December 2026</time></p>
+        <button type="button" class="easter-egg-btn" id="fun-trigger" aria-label="Off the clock" title="Off the clock">🦦</button>
+      </div>
     </footer>
+  </div>
+
+  <div class="fun-modal" id="fun-modal" role="dialog" aria-modal="true" aria-labelledby="fun-modal-title" hidden>
+    <div class="fun-modal-backdrop" data-close-fun></div>
+    <div class="fun-modal-card">
+      <div class="fun-modal-header">
+        <div>
+          <span class="fun-modal-kicker">Off the clock</span>
+          <h3 id="fun-modal-title">2026F Lunatic Open Battle</h3>
+        </div>
+        <button type="button" class="fun-modal-close" data-close-fun aria-label="Close video">&times;</button>
+      </div>
+      <div class="fun-video-wrap">
+        <video id="fun-video" controls playsinline preload="none">
+          <source src="assets/media/fun.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
   </div>
 
   <script src="assets/js/main.js"></script>

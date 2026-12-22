@@ -662,6 +662,14 @@ a:focus-visible, button:focus-visible {
   color: var(--ink);
 }
 
+.timeline-content h3 a {
+  color: var(--ink);
+}
+
+.timeline-content h3 a:hover {
+  color: var(--accent);
+}
+
 .timeline-org {
   margin-top: 2px;
   font-size: 0.91rem;
@@ -740,6 +748,134 @@ a:focus-visible, button:focus-visible {
   gap: 8px;
   font-size: 0.82rem;
   color: var(--muted);
+}
+
+.footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.easter-egg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.45;
+  filter: grayscale(60%);
+  transition: opacity 0.18s ease, filter 0.18s ease, transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.easter-egg-btn:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: translateY(-1px) scale(1.06);
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+/* Fun Factor Modal */
+.fun-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fun-modal[hidden] {
+  display: none;
+}
+
+.fun-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.fun-modal-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.fun-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fun-modal-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.fun-modal-header h3 {
+  margin-top: 1px;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.fun-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.fun-modal-close:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.fun-video-wrap {
+  background: #090b10;
+  display: flex;
+  justify-content: center;
+}
+
+.fun-video-wrap video {
+  display: block;
+  width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  background: #090b10;
 }
 
 /* Responsive */

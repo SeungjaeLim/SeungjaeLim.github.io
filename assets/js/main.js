@@ -100,4 +100,40 @@
       toggleAwards.textContent = expanded ? 'Show all 12 awards' : 'Show fewer awards';
     });
   }
+
+  // Hidden Fun Factor video modal
+  const funTrigger = document.getElementById('fun-trigger');
+  const funModal = document.getElementById('fun-modal');
+  const funVideo = document.getElementById('fun-video');
+
+  function openFunModal() {
+    if (!funModal) return;
+    funModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (funVideo) {
+      funVideo.currentTime = 0;
+      funVideo.play().catch(function () {});
+    }
+  }
+
+  function closeFunModal() {
+    if (!funModal) return;
+    funModal.hidden = true;
+    document.body.style.overflow = '';
+    if (funVideo) {
+      funVideo.pause();
+    }
+  }
+
+  if (funTrigger && funModal) {
+    funTrigger.addEventListener('click', openFunModal);
+    funModal.querySelectorAll('[data-close-fun]').forEach(function (el) {
+      el.addEventListener('click', closeFunModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !funModal.hidden) {
+        closeFunModal();
+      }
+    });
+  }
 })();
