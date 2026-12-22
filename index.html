@@ -34,8 +34,9 @@
     <div class="topbar-inner">
       <a href="#top" class="brand">Seungjae Lim</a>
       <div class="nav-links">
-        <a href="#publications">Publications</a>
         <a href="#education">Education</a>
+        <a href="#work-experience">Work</a>
+        <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
         <a href="#awards">Awards</a>
         <a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv">CV ↗</a>
@@ -106,34 +107,66 @@
     </header>
 
     <main>
-      <section class="section" aria-labelledby="news-heading">
+      <section class="section" id="education" aria-labelledby="edu-heading">
         <div class="section-head">
-          <h2 id="news-heading">News</h2>
+          <h2 id="edu-heading">Education</h2>
         </div>
-        <ul class="news-list">
-          <li>
-            <span class="mono-date">2026.12</span>
-            <span class="news-text"><strong>AgSpec</strong> has been accepted to <strong>ICLR 2027</strong>!</span>
-          </li>
-          <li>
-            <span class="mono-date">2026.12</span>
-            <span class="news-text">Released <a href="https://arxiv.org/abs/2612.28028" target="_blank" rel="noopener noreferrer"><strong>Weir</strong></a>, an elastic serving layer for test-time search under quality-aware SLOs, on arXiv.</span>
-          </li>
-          <li>
-            <span class="mono-date">2026.08</span>
-            <span class="news-text">Defended my M.S. thesis and began my Ph.D. in the School of Computing at KAIST.</span>
-          </li>
-          <li>
-            <span class="mono-date">2026.05</span>
-            <span class="news-text"><strong>BEAM</strong> appeared at <strong>MLSys 2026</strong> with all artifact badges reproduced.</span>
-          </li>
-        </ul>
+        <div class="timeline">
+          <div class="timeline-row">
+            <div class="mono-date">Aug 2026 &ndash; Present</div>
+            <div class="timeline-content">
+              <h3>Ph.D. Student in Computer Science</h3>
+              <p class="timeline-org">KAIST (Korea Advanced Institute of Science and Technology), School of Computing</p>
+              <p class="timeline-detail">Research topic: Efficient and Scalable LLM Serving Systems · Advisor: <a href="https://sites.google.com/view/yjkwon/home" target="_blank" rel="noopener noreferrer">Prof. Youngjin Kwon</a></p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Sep 2024 &ndash; Aug 2026</div>
+            <div class="timeline-content">
+              <h3>M.S. in Computer Science</h3>
+              <p class="timeline-org">KAIST, School of Computing · GPA 4.1 / 4.3</p>
+              <p class="timeline-detail">Thesis: <em>Multi-Agent Disaggregation for Serving Mixture-of-Experts LLMs</em><br>Advisor: <a href="https://sites.google.com/view/yjkwon/home" target="_blank" rel="noopener noreferrer">Prof. Youngjin Kwon</a></p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Mar 2019 &ndash; Aug 2024</div>
+            <div class="timeline-content">
+              <h3>B.S. in Computer Science</h3>
+              <p class="timeline-org">KAIST, School of Computing · Minor in Electrical Engineering</p>
+              <p class="timeline-detail">GPA 3.91 / 4.3 (major), 3.68 / 4.3 (cumulative) · Top 10 Leadership &amp; Volunteer Honoree</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work-experience" aria-labelledby="work-heading">
+        <div class="section-head">
+          <h2 id="work-heading">Work Experience</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-row">
+            <div class="mono-date">Jun 2023 &ndash; Aug 2024</div>
+            <div class="timeline-content">
+              <h3>Research Intern</h3>
+              <p class="timeline-org"><a href="https://casyslab.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">CASYS Lab, KAIST</a></p>
+              <p class="timeline-detail">Research on efficient LLM inference and serving systems.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="mono-date">Aug 2022 &ndash; Feb 2023</div>
+            <div class="timeline-content">
+              <h3>ML Engineering Intern</h3>
+              <p class="timeline-org"><a href="https://www.navercorp.com/" target="_blank" rel="noopener noreferrer">NAVER CLOVA</a></p>
+              <p class="timeline-detail">Improved a delivery simulator with GNNs and embedding techniques; contributed to AutoForecast (automated time-series forecasting).</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="section" id="publications" aria-labelledby="pub-heading">
         <div class="section-head section-head-wrap">
           <div>
-            <h2 id="pub-heading">Publications &amp; Preprints</h2>
+            <h2 id="pub-heading">Publications</h2>
             <p class="section-note">* Equal contribution</p>
           </div>
           <div class="filter-group" role="tablist" aria-label="Filter publications by area">
@@ -330,41 +363,9 @@
         </div>
       </section>
 
-      <section class="section" id="education" aria-labelledby="edu-heading">
-        <div class="section-head">
-          <h2 id="edu-heading">Education</h2>
-        </div>
-        <div class="timeline">
-          <div class="timeline-row">
-            <div class="mono-date">Aug 2026 &ndash; Present</div>
-            <div class="timeline-content">
-              <h3>Ph.D. Student in Computer Science</h3>
-              <p class="timeline-org">KAIST (Korea Advanced Institute of Science and Technology), School of Computing</p>
-              <p class="timeline-detail">Research topic: Efficient and Scalable LLM Serving Systems · Advisor: <a href="https://sites.google.com/view/yjkwon/home" target="_blank" rel="noopener noreferrer">Prof. Youngjin Kwon</a></p>
-            </div>
-          </div>
-          <div class="timeline-row">
-            <div class="mono-date">Sep 2024 &ndash; Aug 2026</div>
-            <div class="timeline-content">
-              <h3>M.S. in Computer Science</h3>
-              <p class="timeline-org">KAIST, School of Computing · GPA 4.1 / 4.3</p>
-              <p class="timeline-detail">Thesis: <em>Multi-Agent Disaggregation for Serving Mixture-of-Experts LLMs</em><br>Advisor: <a href="https://sites.google.com/view/yjkwon/home" target="_blank" rel="noopener noreferrer">Prof. Youngjin Kwon</a></p>
-            </div>
-          </div>
-          <div class="timeline-row">
-            <div class="mono-date">Mar 2019 &ndash; Aug 2024</div>
-            <div class="timeline-content">
-              <h3>B.S. in Computer Science</h3>
-              <p class="timeline-org">KAIST, School of Computing · Minor in Electrical Engineering</p>
-              <p class="timeline-detail">GPA 3.91 / 4.3 (major), 3.68 / 4.3 (cumulative) · Top 10 Leadership &amp; Volunteer Honoree</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section" id="experience" aria-labelledby="exp-heading">
         <div class="section-head">
-          <h2 id="exp-heading">Experience &amp; Teaching</h2>
+          <h2 id="exp-heading">Experience</h2>
         </div>
         <div class="timeline">
           <div class="timeline-row">
@@ -380,22 +381,6 @@
               <h3>Member</h3>
               <p class="timeline-org"><a href="https://www.naekyehs.org/" target="_blank" rel="noopener noreferrer">NAEK YEHS</a></p>
               <p class="timeline-detail">Young Engineers Honor Society, National Academy of Engineering of Korea.</p>
-            </div>
-          </div>
-          <div class="timeline-row">
-            <div class="mono-date">Jun 2023 &ndash; Aug 2024</div>
-            <div class="timeline-content">
-              <h3>Research Intern</h3>
-              <p class="timeline-org"><a href="https://casyslab.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">CASYS Lab, KAIST</a></p>
-              <p class="timeline-detail">Research on efficient LLM inference and serving systems.</p>
-            </div>
-          </div>
-          <div class="timeline-row">
-            <div class="mono-date">Aug 2022 &ndash; Feb 2023</div>
-            <div class="timeline-content">
-              <h3>ML Engineering Intern</h3>
-              <p class="timeline-org"><a href="https://www.navercorp.com/" target="_blank" rel="noopener noreferrer">NAVER CLOVA</a></p>
-              <p class="timeline-detail">Improved a delivery simulator with GNNs and embedding techniques; contributed to AutoForecast (automated time-series forecasting).</p>
             </div>
           </div>
           <div class="timeline-row">
