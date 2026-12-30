@@ -172,8 +172,8 @@
             <p class="section-note">* Equal contribution</p>
           </div>
           <div class="filter-group" role="tablist" aria-label="Filter publications by area">
-            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="count">6</span></button>
-            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">LLM Systems <span class="count">4</span></button>
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="count">7</span></button>
+            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">LLM Systems <span class="count">5</span></button>
             <button type="button" class="filter-btn" data-filter="nlp" role="tab" aria-selected="false">Clinical NLP <span class="count">2</span></button>
           </div>
         </div>
@@ -215,7 +215,43 @@
             </div>
           </article>
 
-          <!-- 2. Weir -->
+          <!-- 2. Cast -->
+          <article class="pub-entry" data-category="systems">
+            <div class="pub-venue-col">
+              <span class="venue-badge venue-preprint">arXiv '26</span>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/pdf/2612.46239" target="_blank" rel="noopener noreferrer">Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving</a>
+              </h3>
+              <p class="pub-authors"><span class="me">Seungjae Lim</span>, Sukmin Cho, Sumin Lee, Youngjin Kwon</p>
+              <p class="pub-venue-full">arXiv preprint arXiv:2612.46239, 2026</p>
+              <div class="pub-actions">
+                <a href="https://arxiv.org/pdf/2612.46239" target="_blank" rel="noopener noreferrer" class="pub-btn">PDF</a>
+                <a href="https://arxiv.org/abs/2612.46239" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv</a>
+                <button type="button" class="pub-btn drawer-toggle" data-target="abs-cast" aria-expanded="false">Abstract</button>
+                <button type="button" class="pub-btn drawer-toggle" data-target="bib-cast" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="drawer" id="abs-cast" hidden>
+                <p>Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportunities become cache hits depends on which agents share a serving instance: their KV traffic determines prefix survival, missed prefixes introduce prefill that delays co-located decoding, and on Mixture-of-Experts models the same grouping also determines expert-weight sharing. We present Cast, which determines which agents to co-locate into serving-level agent groups using a cost model that jointly predicts prefix retention, missed-prefill demand, and shared step time from reusable agent profiles. Its runtime adapts placement as workloads change while preserving reusable KV. Across four multi-agent workflows, Cast reduces mean call latency by up to 44% and mean job completion time by up to 42% relative to Agentix.</p>
+              </div>
+              <div class="drawer drawer-bib" id="bib-cast" hidden>
+                <div class="bib-head">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib-btn" data-bib-id="bib-cast-code">Copy</button>
+                </div>
+                <pre><code id="bib-cast-code">@article{lim2026cast,
+  title   = {Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving},
+  author  = {Lim, Seungjae and Cho, Sukmin and Lee, Sumin and Kwon, Youngjin},
+  journal = {arXiv preprint arXiv:2612.46239},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.46239}
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Weir -->
           <article class="pub-entry" data-category="systems">
             <div class="pub-venue-col">
               <span class="venue-badge venue-preprint">arXiv '26</span>
